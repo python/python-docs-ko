@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-22 10:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Dong-gweon Oh <flowdas@gmail.com>\n"
+"Last-Translator: Evvvaaaaan\n"
 "Language-Team: Korean (https://python.flowdas.com)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -25,7 +25,6 @@ msgid "**Source code:** :source:`Lib/zoneinfo`"
 msgstr "**소스 코드:** :source:`Lib/zoneinfo`"
 
 #: ../../library/zoneinfo.rst:13
-#, fuzzy
 msgid ""
 "The :mod:`!zoneinfo` module provides a concrete time zone implementation "
 "to support the IANA time zone database as originally specified in "
@@ -34,10 +33,10 @@ msgid ""
 " fall back to using the first-party :pypi:`tzdata` package available on "
 "PyPI."
 msgstr ""
-":mod:`zoneinfo` 모듈은 원래 :pep:`615`\\에서 지정된 대로 IANA 시간대 데이터베이스를 지원하기 위한 구상 "
-"시간대 구현을 제공합니다. 기본적으로, :mod:`zoneinfo`\\는 가능하면 시스템의 시간대 데이터를 사용합니다; 사용 가능한"
-" 시스템 시간대 데이터가 없으면, 라이브러리는 PyPI에 있는 자사(first-party) :pypi:`tzdata` 패키지를 "
-"사용하는 것으로 대체합니다."
+":mod:`!zoneinfo` 모듈은 원래 :pep:`615`\\에서 지정된 대로 IANA 시간대 데이터베이스를 지원하기 위한 구상"
+" 시간대 구현을 제공합니다. 기본적으로, :mod:`!zoneinfo`\\는 가능하면 시스템의 시간대 데이터를 사용합니다; 사용 "
+"가능한 시스템 시간대 데이터가 없으면, 라이브러리는 PyPI에 있는 자사(first-party) :pypi:`tzdata` 패키지를"
+" 사용하는 것으로 대체합니다."
 
 #: ../../library/zoneinfo.rst:21
 msgid "Module: :mod:`datetime`"
@@ -91,7 +90,6 @@ msgstr ""
 "``tzinfo``\\에 연결하려는 것입니다::"
 
 #: ../../library/zoneinfo.rst:39
-#, fuzzy
 msgid ""
 ">>> from zoneinfo import ZoneInfo\n"
 ">>> import datetime as dt\n"
@@ -105,14 +103,14 @@ msgid ""
 "'PDT'"
 msgstr ""
 ">>> from zoneinfo import ZoneInfo\n"
-">>> from datetime import datetime, timedelta\n"
+">>> import datetime as dt\n"
 "\n"
-">>> dt = datetime(2020, 10, 31, 12, "
+">>> when = dt.datetime(2020, 10, 31, 12, "
 "tzinfo=ZoneInfo(\"America/Los_Angeles\"))\n"
-">>> print(dt)\n"
+">>> print(when)\n"
 "2020-10-31 12:00:00-07:00\n"
 "\n"
-">>> dt.tzname()\n"
+">>> when.tzname()\n"
 "'PDT'"
 
 #: ../../library/zoneinfo.rst:49
@@ -123,7 +121,6 @@ msgid ""
 msgstr "이 방식으로 구성된 datetime들은 datetime 산술과 호환되며 추가 개입 없이 일광 절약 시간제 전환을 처리합니다::"
 
 #: ../../library/zoneinfo.rst:52
-#, fuzzy
 msgid ""
 ">>> when_add = when + dt.timedelta(days=1)\n"
 "\n"
@@ -133,12 +130,12 @@ msgid ""
 ">>> when_add.tzname()\n"
 "'PST'"
 msgstr ""
-">>> dt_add = dt + timedelta(days=1)\n"
+">>> when_add = when + dt.timedelta(days=1)\n"
 "\n"
-">>> print(dt_add)\n"
+">>> print(when_add)\n"
 "2020-11-01 12:00:00-08:00\n"
 "\n"
-">>> dt_add.tzname()\n"
+">>> when_add.tzname()\n"
 "'PST'"
 
 #: ../../library/zoneinfo.rst:60
@@ -155,7 +152,6 @@ msgstr ""
 "``fold=0``\\일 때 사용되며, 전환 *후*\\의 오프셋은 ``fold=1``\\일 때 사용됩니다, 예를 들어::"
 
 #: ../../library/zoneinfo.rst:66
-#, fuzzy
 msgid ""
 ">>> when = dt.datetime(2020, 11, 1, 1, "
 "tzinfo=ZoneInfo(\"America/Los_Angeles\"))\n"
@@ -165,12 +161,12 @@ msgid ""
 ">>> print(when.replace(fold=1))\n"
 "2020-11-01 01:00:00-08:00"
 msgstr ""
-">>> dt = datetime(2020, 11, 1, 1, "
+">>> when = dt.datetime(2020, 11, 1, 1, "
 "tzinfo=ZoneInfo(\"America/Los_Angeles\"))\n"
-">>> print(dt)\n"
+">>> print(when)\n"
 "2020-11-01 01:00:00-07:00\n"
 "\n"
-">>> print(dt.replace(fold=1))\n"
+">>> print(when.replace(fold=1))\n"
 "2020-11-01 01:00:00-08:00"
 
 #: ../../library/zoneinfo.rst:73
@@ -180,7 +176,6 @@ msgid ""
 msgstr "다른 시간대에서 변환할 때, fold는 올바른 값으로 설정됩니다::"
 
 #: ../../library/zoneinfo.rst:76
-#, fuzzy
 msgid ""
 ">>> LOS_ANGELES = ZoneInfo(\"America/Los_Angeles\")\n"
 ">>> when_utc = dt.datetime(2020, 11, 1, 8, tzinfo=dt.timezone.utc)\n"
@@ -193,16 +188,15 @@ msgid ""
 ">>> print((when_utc + dt.timedelta(hours=1)).astimezone(LOS_ANGELES))\n"
 "2020-11-01 01:00:00-08:00"
 msgstr ""
-">>> from datetime import timezone\n"
 ">>> LOS_ANGELES = ZoneInfo(\"America/Los_Angeles\")\n"
-">>> dt_utc = datetime(2020, 11, 1, 8, tzinfo=timezone.utc)\n"
+">>> when_utc = dt.datetime(2020, 11, 1, 8, tzinfo=dt.timezone.utc)\n"
 "\n"
 ">>> # PDT -> PST 전환 전\n"
-">>> print(dt_utc.astimezone(LOS_ANGELES))\n"
+">>> print(when_utc.astimezone(LOS_ANGELES))\n"
 "2020-11-01 01:00:00-07:00\n"
 "\n"
 ">>> # PDT -> PST 전환 후\n"
-">>> print((dt_utc + timedelta(hours=1)).astimezone(LOS_ANGELES))\n"
+">>> print((when_utc + dt.timedelta(hours=1)).astimezone(LOS_ANGELES))\n"
 "2020-11-01 01:00:00-08:00"
 
 #: ../../library/zoneinfo.rst:88
@@ -417,7 +411,7 @@ msgstr "이 생성자를 통해 만들어진 객체는 피클 할 수 없습니�
 msgid ""
 ":exc:`ValueError` is raised if the data read from *file_obj* is not a "
 "valid TZif file."
-msgstr ""
+msgstr "*file_obj*\\에서 읽은 데이터가 유효한 TZif 파일이 아니면 :exc:`ValueError`\\가 발생합니다."
 
 #: ../../library/zoneinfo.rst:210
 msgid ""
@@ -520,7 +514,7 @@ msgstr ""
 ":attr:`ZoneInfo.key` 어트리뷰트를 사용합니다 (어트리뷰트 설명서의 사용법에 관한 참고를 보십시오)::"
 
 #: ../../library/zoneinfo.rst:274
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 ">>> zone = ZoneInfo(\"Pacific/Kwajalein\")\n"
 ">>> str(zone)\n"
@@ -534,8 +528,8 @@ msgstr ""
 ">>> str(zone)\n"
 "'Pacific/Kwajalein'\n"
 "\n"
-">>> dt = datetime(2020, 4, 1, 3, 15, tzinfo=zone)\n"
-">>> f\"{dt.isoformat()} [{dt.tzinfo}]\"\n"
+">>> when = dt.datetime(2020, 4, 1, 3, 15, tzinfo=zone)\n"
+">>> f\"{when.isoformat()} [{when.tzinfo}]\"\n"
 "'2020-04-01T03:15:00+12:00 [Pacific/Kwajalein]'"
 
 #: ../../library/zoneinfo.rst:282
@@ -567,7 +561,6 @@ msgid "The behavior of a ``ZoneInfo`` file depends on how it was constructed:"
 msgstr "``ZoneInfo`` 파일의 동작은 파일 생성 방식에 따라 다릅니다:"
 
 #: ../../library/zoneinfo.rst:298
-#, fuzzy
 msgid ""
 "``ZoneInfo(key)``: When constructed with the primary constructor, a "
 "``ZoneInfo`` object is serialized by key, and when deserialized, the "
@@ -621,7 +614,6 @@ msgstr ""
 "False"
 
 #: ../../library/zoneinfo.rst:327
-#, fuzzy
 msgid ""
 "``ZoneInfo.from_file(file_obj, /, key=None)``: When constructed from a "
 "file, the ``ZoneInfo`` object raises an exception on pickling. If an end "
@@ -630,9 +622,9 @@ msgid ""
 "function: either serializing by key or storing the contents of the file "
 "object and serializing that."
 msgstr ""
-"``ZoneInfo.from_file(fobj, /, key=None)``: 파일에서 생성될 때, ``ZoneInfo`` 객체는 "
-"피클 하려고 하면 예외를 발생시킵니다. 최종 사용자가 파일에서 생성된 ``ZoneInfo``\\를 피클 하길 원하면, 래퍼 형이나 "
-"사용자 정의 직렬화 함수를 사용하는 것이 좋습니다: 키로 직렬화하거나 파일 객체의 내용을 저장하고 직렬화합니다."
+"``ZoneInfo.from_file(file_obj, /, key=None)``: 파일에서 생성될 때, ``ZoneInfo`` "
+"객체는 피클 하려고 하면 예외를 발생시킵니다. 최종 사용자가 파일에서 생성된 ``ZoneInfo``\\를 피클 하길 원하면, 래퍼 "
+"형이나 사용자 정의 직렬화 함수를 사용하는 것이 좋습니다: 키로 직렬화하거나 파일 객체의 내용을 저장하고 직렬화합니다."
 
 #: ../../library/zoneinfo.rst:333
 msgid ""
@@ -662,14 +654,13 @@ msgstr ""
 " 다시 계산됩니다."
 
 #: ../../library/zoneinfo.rst:349
-#, fuzzy
 msgid ""
 "This function only includes canonical zone names and does not include "
 "\"special\" zones such as those under the ``posix/`` and ``right/`` "
 "directories, the ``posixrules``  or the ``localtime`` zone."
 msgstr ""
-"이 함수는 규범적(canonical) 시간대 이름 만 포함하고 ``posix/``\\와 ``right/`` 디렉터리에 있는 것이나 "
-"``posixrules`` 시간대와 같은 \"특수\" 시간대는 포함하지 않습니다."
+"이 함수는 규범적(canonical) 시간대 이름만 포함하고 ``posix/``\\와 ``right/`` 디렉터리에 있는 것이나 "
+"``posixrules`` 또는 ``localtime`` 시간대와 같은 \"특수\" 시간대는 포함하지 않습니다."
 
 #: ../../library/zoneinfo.rst:355
 msgid ""
